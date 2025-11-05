@@ -1,0 +1,57 @@
+document.addEventListener('DOMContentLoaded', () => {
+    const cart = [];
+    const cartCount = document.getElementById('cart-count');
+    const cartItems = document.getElementById('cart-items');
+    const totalSpan = document.getElementById('total');
+    const cartSection = document.getElementById('cart');
+    const checkoutSection = document.getElementById('checkout');
+    const checkoutForm = document.getElementById('checkout-form');
+
+    // Add to cart
+    document.querySelectorAll('.add-to-cart').forEach(button => {
+        button.addEventListener('click', (e) => {
+            const product = e.target.closest('.product');
+            const id = product.dataset.id;
+            const price = parseFloat(product.dataset.price);
+            const name = product.querySelector('h3').textContent;
+            
+            cart.push({ id, name, price });
+            updateCart();
+        });
+    });
+
+    // Update cart display
+    function updateCart() {
+        cartCount.textContent = cart.length;
+        cartItems.innerHTML = '';
+        let total = 0;
+        cart.forEach(item => {
+            const li = document.createElement('li');
+            li.textContent = `${item.name} - $${item.price}`;
+            cartItems.appendChild(li);
+            total += item.price;
+        });
+        totalSpan.textContent = total.toFixed(2);
+        cartSection.style.display = cart.length > 0 ? 'block' : 'none';
+    }
+
+    // Show cart
+    document.getElementById('cart-icon').addEventListener('click', () => {
+        cartSection.style.display = cartSection.style.display === 'none' ? 'block' : 'none';
+    });
+
+    // Checkout
+    document.getElementById('checkout-btn').addEventListener('click', () => {
+        cartSection.style.display = 'none';
+        checkoutSection.style.display = 'block';
+    });
+
+    // Submit order (placeholder)
+    checkoutForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('Order placed! (This is a demo; no real processing.)');
+        cart.length = 0;
+        updateCart();
+        checkoutSection.style.display = 'none';
+    });
+});
